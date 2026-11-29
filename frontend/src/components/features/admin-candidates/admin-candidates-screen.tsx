@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { MagnifyingGlass, Plus, User, X } from "@phosphor-icons/react";
 import { useNavigate } from "react-router";
@@ -309,7 +310,7 @@ export function AdminCandidatesScreen() {
               Manage the candidates running in the {dashboard.election.name}.
             </p>
           </div>
-          <button
+          <Button variant="project"
             className="admin-candidates__activate"
             disabled={!canActivate || activating}
             onClick={handleActivate}
@@ -321,8 +322,8 @@ export function AdminCandidatesScreen() {
             type="button"
           >
             {activating ? "Activating…" : "Activate Election"}
-          </button>
-          <button
+          </Button>
+          <Button variant="project"
             disabled={!canAddCandidate}
             onClick={openAddModal}
             title={
@@ -336,7 +337,7 @@ export function AdminCandidatesScreen() {
           >
             <Plus aria-hidden="true" weight="bold" />
             Add Candidate
-          </button>
+          </Button>
         </header>
 
         <section aria-label="Candidate summary" className="candidate-summary">
@@ -398,20 +399,20 @@ export function AdminCandidatesScreen() {
                   <p>{partyLabel(candidate.team, candidate.partylist?.name)}</p>
                 </div>
                 <div className="candidate-card__actions">
-                  <button
+                  <Button variant="project"
                     disabled={!canEdit}
                     onClick={() => openEditModal(candidate)}
                     type="button"
                   >
                     Edit
-                  </button>
-                  <button
+                  </Button>
+                  <Button variant="project"
                     disabled={!canEdit}
                     onClick={() => handleDelete(candidate)}
                     type="button"
                   >
                     Delete
-                  </button>
+                  </Button>
                 </div>
               </div>
             </article>
@@ -471,7 +472,7 @@ export function AdminCandidatesScreen() {
               closeModal();
           }}
         >
-          <button
+          <Button variant="project"
             aria-label="Close candidate dialog"
             className="candidate-modal__close"
             disabled={submitting}
@@ -479,7 +480,7 @@ export function AdminCandidatesScreen() {
             type="button"
           >
             <X aria-hidden="true" />
-          </button>
+          </Button>
           <h2 id="candidate-modal-title">
             {selectedCandidate ? "Edit Candidate" : "Add Candidate"}
           </h2>
@@ -574,12 +575,12 @@ export function AdminCandidatesScreen() {
               </p>
             )}
             <div className="candidate-modal__actions">
-              <button disabled={submitting} onClick={closeModal} type="button">
+              <Button variant="project" disabled={submitting} onClick={closeModal} type="button">
                 Cancel
-              </button>
-              <button disabled={submitting} type="submit">
+              </Button>
+              <Button variant="project" disabled={submitting} type="submit">
                 {submitting ? "Saving…" : "Save"}
-              </button>
+              </Button>
             </div>
           </form>
         </dialog>

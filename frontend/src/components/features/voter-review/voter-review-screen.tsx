@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 
@@ -131,7 +132,7 @@ export function VoterReviewScreen() {
           <li data-complete={thumbmark}><CheckCircle aria-hidden="true" weight={thumbmark ? "fill" : "light"} /><span>Confirm your on-screen thumbmark</span></li>
         </ul><p className="review-checklist__note" id="review-confirmation-help" role="status">{confirmationHint}</p></aside>
       </div>
-      <div className="voter-review__actions"><button className="student-button student-button--secondary" disabled={submitting} onClick={() => navigate("/voter/ballot")} type="button"><ArrowLeft aria-hidden="true" />Go Back</button><button aria-describedby="review-confirmation-help" className="student-button" disabled={submitting || !canSubmit || !signature.length || !thumbmark} onClick={handleConfirm} type="button">{submitting ? "Confirming..." : "Confirm Vote"}<ArrowRight aria-hidden="true" /></button></div>
+      <div className="voter-review__actions"><Button variant="project" className="student-button student-button--secondary" disabled={submitting} onClick={() => navigate("/voter/ballot")} type="button"><ArrowLeft aria-hidden="true" />Go Back</Button><Button variant="project" aria-describedby="review-confirmation-help" className="student-button" disabled={submitting || !canSubmit || !signature.length || !thumbmark} onClick={handleConfirm} type="button">{submitting ? "Confirming..." : "Confirm Vote"}<ArrowRight aria-hidden="true" /></Button></div>
       <p aria-live="polite" className="student-error" role="status">{message || ballotError}</p>
     </StudentLayout>
   );

@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useState, type FormEvent } from "react";
 import {
   ArrowLeft,
@@ -169,7 +170,7 @@ export function AdminLoginScreen({
                       status === "error" ? "admin-login-status" : undefined
                     }
                   />
-                  <button
+                  <Button variant="project"
                     type="button"
                     aria-label={
                       showPassword ? "Hide password" : "Show password"
@@ -183,7 +184,7 @@ export function AdminLoginScreen({
                     ) : (
                       <Eye aria-hidden="true" />
                     )}
-                  </button>
+                  </Button>
                 </div>
               </div>
               <p
@@ -195,14 +196,14 @@ export function AdminLoginScreen({
               >
                 {message}
               </p>
-              <button
+              <Button variant="project"
                 className="admin-login__submit"
                 disabled={isSubmitting}
                 type="submit"
               >
                 {isSubmitting ? "Signing in…" : "Login"}
                 <ArrowRight aria-hidden="true" />
-              </button>
+              </Button>
             </form>
             <p className="admin-login__help">
               {committee ? (

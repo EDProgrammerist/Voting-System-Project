@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { QrCode } from "@phosphor-icons/react";
 import { useDocumentTitle } from "@/hooks/use-document-title";
@@ -45,7 +46,7 @@ export function AdminVotingQrScreen() {
           {error ? (
             <div role="alert">
               <p>{error}</p>
-              <button
+              <Button variant="project"
                 type="button"
                 className="admin-voting-qr__retry"
                 onClick={() => {
@@ -53,7 +54,7 @@ export function AdminVotingQrScreen() {
                 }}
               >
                 Try again
-              </button>
+              </Button>
             </div>
           ) : election ? (
             <>

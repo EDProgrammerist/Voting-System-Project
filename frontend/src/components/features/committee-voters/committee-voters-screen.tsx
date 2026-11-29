@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useMemo, useState } from "react";
 import { CaretDown, MagnifyingGlass } from "@phosphor-icons/react";
 
@@ -281,9 +282,9 @@ export function CommitteeVotersScreen() {
               type="search"
               value={query}
             />
-            <button aria-label="Search voters" type="submit">
+            <Button variant="project" aria-label="Search voters" type="submit">
               <MagnifyingGlass aria-hidden="true" />
-            </button>
+            </Button>
           </div>
 
           {[
@@ -334,14 +335,14 @@ export function CommitteeVotersScreen() {
             </select>
             <CaretDown aria-hidden="true" weight="bold" />
           </label>
-          <button
+          <Button variant="project"
             className="voter-filters__clear"
             type="button"
             onClick={clearFilters}
             disabled={!query && status === "All Status" && !course && !yearLevel && !section}
           >
             Clear filters
-          </button>
+          </Button>
         </form>
 
         <section className="voters-table-card" aria-label="Registered voters">

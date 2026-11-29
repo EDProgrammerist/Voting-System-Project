@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useState, useSyncExternalStore } from "react";
 import { NavLink, useNavigate } from "react-router";
 import { ChartBar, CheckSquareOffset, SignOut } from "@phosphor-icons/react";
@@ -63,7 +64,7 @@ export function VoterNavigation() {
             </NavLink>
           )}
         </div>
-        <button
+        <Button variant="project"
           className="voter-nav__logout"
           aria-label={busy ? "Signing out…" : "Logout"}
           aria-busy={busy}
@@ -76,7 +77,7 @@ export function VoterNavigation() {
           <span className="voter-nav__logout-label">
             {busy ? "Signing out…" : "Logout"}
           </span>
-        </button>
+        </Button>
       </nav>
       {error && <p role="alert">{error}</p>}
     </>

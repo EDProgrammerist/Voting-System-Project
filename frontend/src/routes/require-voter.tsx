@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { Navigate, Outlet, useLocation } from "react-router";
 
@@ -72,9 +73,9 @@ export default function RequireVoter() {
     return (
       <section className="student-empty">
         <p role="alert">{access.error}</p>
-        <button onClick={() => setAttempt((value) => value + 1)}>
+        <Button variant="project" type="button" onClick={() => setAttempt((value) => value + 1)}>
           Try again
-        </button>
+        </Button>
         <a href="/voter/login" onClick={clearVoterSession}>
           Return to login
         </a>

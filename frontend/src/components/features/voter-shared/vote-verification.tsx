@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useRef, type PointerEvent, type KeyboardEvent } from "react";
 import { Fingerprint } from "@phosphor-icons/react";
 import type { SignaturePoint } from "@/types/voter";
@@ -42,9 +43,9 @@ export function VoteVerification({ signature, onSignature, thumbmark, onThumbmar
         {signature.map((stroke, index) => <polyline fill="none" key={index} points={stroke.map((p) => `${p.x},${p.y}`).join(" ")} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" />)}
         <polyline data-preview="" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="2.5" />
       </svg>
-      <button disabled={disabled || signature.length === 0} onClick={() => onSignature([])} type="button">Clear signature</button>
+      <Button variant="project" disabled={disabled || signature.length === 0} onClick={() => onSignature([])} type="button">Clear signature</Button>
       <p aria-live="polite">{signature.length ? "Signature captured." : "Signature required before submission."}</p>
     </div>
-    <button aria-pressed={thumbmark} className="thumbmark-confirm" disabled={disabled} onClick={() => onThumbmark(!thumbmark)} type="button"><Fingerprint aria-hidden="true" /><span>{thumbmark ? "Thumbmark confirmation recorded" : "Confirm on-screen thumbmark"}<br /><small>I confirm that I am submitting my own ballot.</small></span></button>
+    <Button variant="project" aria-pressed={thumbmark} className="thumbmark-confirm" disabled={disabled} onClick={() => onThumbmark(!thumbmark)} type="button"><Fingerprint aria-hidden="true" /><span>{thumbmark ? "Thumbmark confirmation recorded" : "Confirm on-screen thumbmark"}<br /><small>I confirm that I am submitting my own ballot.</small></span></Button>
   </section>;
 }

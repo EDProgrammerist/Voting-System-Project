@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import {
   ArrowLeft,
   ArrowRight,
@@ -167,7 +168,7 @@ export function VoterLoginScreen({
         aria-labelledby="voter-login-title"
       >
         {setupPassword ? (
-          <button
+          <Button variant="project"
             className="voter-login__switch voter-login__signout"
             disabled={submitting}
             onClick={handleLogout}
@@ -175,7 +176,7 @@ export function VoterLoginScreen({
           >
             <ArrowLeft aria-hidden="true" />
             Sign out
-          </button>
+          </Button>
         ) : !qrEntry ? (
           <Link className="voter-login__switch" to="/admin/login">
             <ArrowLeft aria-hidden="true" />
@@ -203,7 +204,7 @@ export function VoterLoginScreen({
                 <p>
                   Voting for <strong>{qrEntry.election.name}</strong>
                 </p>
-                <button
+                <Button variant="project"
                   type="button"
                   disabled={submitting}
                   onClick={() => {
@@ -212,7 +213,7 @@ export function VoterLoginScreen({
                   }}
                 >
                   Use regular student login
-                </button>
+                </Button>
               </div>
             )}
             {!setupPassword && (
@@ -258,7 +259,7 @@ export function VoterLoginScreen({
                   type={showPassword ? "text" : "password"}
                   value={password}
                 />
-                <button
+                <Button variant="project"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   aria-pressed={showPassword}
                   disabled={submitting}
@@ -270,7 +271,7 @@ export function VoterLoginScreen({
                   ) : (
                     <Eye aria-hidden="true" weight="light" />
                   )}
-                </button>
+                </Button>
               </div>
               <p id="voter-password-help">
                 {setupPassword
@@ -303,7 +304,7 @@ export function VoterLoginScreen({
             >
               {message}
             </p>
-            <button
+            <Button variant="project"
               className="voter-login__submit"
               disabled={submitting}
               type="submit"
@@ -318,7 +319,7 @@ export function VoterLoginScreen({
               <span>
                 <ArrowRight aria-hidden="true" />
               </span>
-            </button>
+            </Button>
           </form>
           <p className="voter-login__help">
             {setupPassword

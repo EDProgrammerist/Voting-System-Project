@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useMemo, useState } from "react";
 import { ChartBar, Printer, User } from "@phosphor-icons/react";
 import { Link } from "react-router";
@@ -62,14 +63,14 @@ export function AdminVotesScreen() {
             <h1>Votes</h1>
             <p>{dashboard.election.name} · Results grouped by position.</p>
           </div>
-          <button
+          <Button variant="project"
             className="admin-votes__print"
             onClick={() => window.print()}
             type="button"
           >
             <Printer aria-hidden="true" weight="fill" />
             <span>Print/Export</span>
-          </button>
+          </Button>
         </header>
 
         <section
@@ -91,22 +92,22 @@ export function AdminVotesScreen() {
           aria-label="Filter results by position"
           role="group"
         >
-          <button
+          <Button variant="project"
             aria-pressed={activePosition === ALL_POSITIONS}
             onClick={() => setActivePosition(ALL_POSITIONS)}
             type="button"
           >
             All
-          </button>
+          </Button>
           {groupedResults.map((group) => (
-            <button
+            <Button variant="project"
               aria-pressed={activePosition === group.position}
               key={group.position}
               onClick={() => setActivePosition(group.position)}
               type="button"
             >
               {displayPosition(group.position)}
-            </button>
+            </Button>
           ))}
         </div>
 

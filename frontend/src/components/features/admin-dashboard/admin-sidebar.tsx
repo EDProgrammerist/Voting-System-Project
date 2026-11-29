@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useRef, useState } from "react";
 import {
   CheckSquareOffset,
@@ -221,7 +222,7 @@ export function AdminSidebar({
 
   return (
     <>
-      <button
+      <Button variant="project"
         ref={toggleRef}
         aria-controls="admin-navigation"
         aria-expanded={menuOpen}
@@ -231,7 +232,7 @@ export function AdminSidebar({
         type="button"
       >
         {menuOpen ? <X aria-hidden="true" /> : <List aria-hidden="true" />}
-      </button>
+      </Button>
 
       <aside
         ref={sidebarRef}
@@ -243,14 +244,14 @@ export function AdminSidebar({
         id="admin-navigation"
       >
         {overview && menuOpen && (
-          <button
+          <Button variant="project"
             className="overview-navigation-close"
             aria-label="Close navigation"
             onClick={() => setMenuOpen(false)}
             type="button"
           >
             <X aria-hidden="true" />
-          </button>
+          </Button>
         )}
         <div className="admin-dashboard__brand" aria-label="CPC Vote">
           <span>CPC</span>
@@ -269,7 +270,7 @@ export function AdminSidebar({
                   ? active === "sections" && params.get("course") === item.course
                   : item.id === active;
                 return (
-                  <button
+                  <Button variant="project"
                     aria-current={isActive ? "page" : undefined}
                     className="admin-dashboard__nav-item"
                     data-active={isActive}
@@ -282,13 +283,13 @@ export function AdminSidebar({
                       weight={isActive ? "fill" : "regular"}
                     />
                     <span>{item.label}</span>
-                  </button>
+                  </Button>
                 );
               })}
             </div>
           ))}
           {committee && coursesLoading && <p className="committee-course-status" role="status">Loading courses…</p>}
-          {committee && courseError && <div className="committee-course-status" role="status"><p>{courseError}</p><button type="button" onClick={() => window.dispatchEvent(new Event(COMMITTEE_COURSES_CHANGED))}>Try again</button></div>}
+          {committee && courseError && <div className="committee-course-status" role="status"><p>{courseError}</p><Button variant="project" type="button" onClick={() => window.dispatchEvent(new Event(COMMITTEE_COURSES_CHANGED))}>Try again</Button></div>}
           {committee && !coursesLoading && !courseError && courses.length === 0 && <p className="committee-course-status">No courses yet. Add a section from Overview.</p>}
         </nav>
         <div className="admin-dashboard__account">
@@ -309,14 +310,14 @@ export function AdminSidebar({
               <small>{committee ? "Class records" : "Administrator"}</small>
             </p>
           </div>
-          <button aria-label="Log out" onClick={handleLogout} type="button">
+          <Button variant="project" aria-label="Log out" onClick={handleLogout} type="button">
             <SignOut aria-hidden="true" />
-          </button>
+          </Button>
         </div>
       </aside>
 
       {menuOpen && (
-        <button
+        <Button variant="project"
           aria-label="Close navigation"
           className="admin-dashboard__backdrop"
           onClick={() => setMenuOpen(false)}

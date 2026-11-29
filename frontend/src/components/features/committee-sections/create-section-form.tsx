@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { getCommitteeToken } from "@/lib/committee-session";
 import { createCommitteeSection } from "@/services/committee-service";
@@ -49,8 +50,8 @@ export function CreateSectionForm({ courses, onCancel, onCreated }: {
       <label>Section name<input name="name" required maxLength={100} placeholder="e.g. 1D or 1A" disabled={saving}/></label>
     </div>
     <div className="section-create__actions">
-      <button className="section-create__button" type="button" disabled={saving} onClick={onCancel}>Cancel</button>
-      <button className="section-create__button section-create__button--primary" disabled={saving} type="submit">{saving ? "Saving…" : "Save section"}</button>
+      <Button variant="project" className="section-create__button" type="button" disabled={saving} onClick={onCancel}>Cancel</Button>
+      <Button variant="project" className="section-create__button section-create__button--primary" disabled={saving} type="submit">{saving ? "Saving…" : "Save section"}</Button>
     </div>
   </form>;
 }

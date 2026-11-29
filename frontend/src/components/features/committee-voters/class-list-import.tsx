@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { UploadSimple } from "@phosphor-icons/react";
 import { getCommitteeToken } from "@/lib/committee-session";
@@ -244,24 +245,24 @@ export function ClassListImport({
           )}
           <div className="class-import__actions">
             {file && (
-              <button
+              <Button variant="project"
                 className="class-import__secondary"
                 type="button"
                 disabled={busy === "commit"}
                 onClick={clear}
               >
                 {result ? "Choose another file" : "Cancel import"}
-              </button>
+              </Button>
             )}
             {file && error && (
-              <button
+              <Button variant="project"
                 className="class-import__primary"
                 type="button"
                 disabled={Boolean(busy)}
                 onClick={() => void processFile(file, worksheet || undefined)}
               >
                 Try upload again
-              </button>
+              </Button>
             )}
           </div>
         </div>
@@ -384,32 +385,32 @@ export function ClassListImport({
             </div>
             {pageCount > 1 && (
               <div className="class-import__pagination">
-                <button
+                <Button variant="project"
                   type="button"
                   className="class-import__secondary"
                   disabled={page === 0}
                   onClick={() => setPage((value) => value - 1)}
                 >
                   Previous
-                </button>
+                </Button>
                 <span>
                   Page {page + 1} of {pageCount}
                 </span>
-                <button
+                <Button variant="project"
                   type="button"
                   className="class-import__secondary"
                   disabled={page + 1 >= pageCount}
                   onClick={() => setPage((value) => value + 1)}
                 >
                   Next
-                </button>
+                </Button>
               </div>
             )}
             <p className="class-import__hint">
               Review every ID and name. {section ? "Confirming adds new records and fills missing class details. Existing names, accounts, and voting history are preserved." : "Confirming adds new records only. Existing records are never overwritten."}
             </p>
             {preview.import_id ? (
-              <button
+              <Button variant="project"
                 type="button"
                 className="class-import__primary"
                 disabled={
@@ -421,7 +422,7 @@ export function ClassListImport({
                 {busy === "commit"
                   ? "Importing..."
                   : `Confirm import (${preview.summary.new + (preview.summary.organize ?? 0)} students)`}
-              </button>
+              </Button>
             ) : (
               preview.issues.length === 0 && (
                 <p role="status">

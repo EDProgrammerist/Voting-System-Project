@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useRef } from "react";
 import { X } from "@phosphor-icons/react";
 import type { BallotPosition } from "@/types/voter";
@@ -40,14 +41,14 @@ export function CandidateComparison({
     >
       <header className="candidate-comparison__heading">
         <h2 id={titleId}>Compare candidates for {position.name}</h2>
-        <button
+        <Button variant="project"
           type="button"
           aria-label="Close comparison"
           onClick={onClose}
           autoFocus
         >
           <X aria-hidden="true" />
-        </button>
+        </Button>
       </header>
       <div className="candidate-comparison__body">
         <p

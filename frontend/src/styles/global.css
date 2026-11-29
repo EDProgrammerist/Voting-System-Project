@@ -25,3 +25,30 @@ button,
 a {
   -webkit-tap-highlight-color: transparent;
 }
+
+/* Shared UI tokens use the existing project palette. */
+:root {
+  --background: #ffffff;
+  --foreground: #202e43;
+  --primary: #2459b8;
+  --primary-foreground: #ffffff;
+  --secondary: #edf2fa;
+  --secondary-foreground: #202e43;
+  --accent: #edf2fa;
+  --destructive: #a13530;
+  --input: #cbd6e5;
+  --ring: #2459b8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-destructive: var(--destructive);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}

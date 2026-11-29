@@ -1,4 +1,5 @@
-﻿import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { useEffect, useState } from "react";
 import { QrCode } from "@phosphor-icons/react";
 import QRCode from "qrcode";
 import { getAdminToken } from "@/lib/admin-session";
@@ -136,7 +137,7 @@ export function AdminElectionQr({
         <p className="election-qr-error" role="alert">
           {error}
         </p>
-        <button
+        <Button variant="project"
           className="election-qr-retry"
           onClick={() => {
             setError("");
@@ -146,7 +147,7 @@ export function AdminElectionQr({
           type="button"
         >
           Try again
-        </button>
+        </Button>
       </div>
     );
 
@@ -178,7 +179,7 @@ export function AdminElectionQr({
               <p className="election-qr-error" role="alert">
                 {generationError.message}
               </p>
-              <button
+              <Button variant="project"
                 className="election-qr-retry"
                 onClick={() => {
                   setGenerationError(null);
@@ -187,7 +188,7 @@ export function AdminElectionQr({
                 type="button"
               >
                 Regenerate QR
-              </button>
+              </Button>
             </div>
           ) : image?.url === votingUrl ? (
             <img

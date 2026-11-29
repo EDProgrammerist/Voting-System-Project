@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { partyLabel } from "@/components/features/voter-shared/candidate-utils";
 import { ArrowRight, Check, CheckCircle, Clock, UsersThree } from "@phosphor-icons/react";
 import { useEffect, useState } from "react";
@@ -102,7 +103,7 @@ export function VoterBallotScreen() {
             const chosen = position.candidates.filter((candidate) => selections[position.id]?.includes(candidate.student_id));
             return <li key={position.id} data-complete={chosen.length > 0}><CheckCircle aria-hidden="true" weight={chosen.length ? "fill" : "light"} /><div><strong>{displayPosition(position.name)}</strong><span>{chosen.length ? chosen.map((candidate) => candidate.full_name).join(", ") : "No selection (abstain)"}</span></div></li>;
           })}</ul>
-          <button className="student-button" disabled={!canReview} onClick={handleReview} type="button">Submit<ArrowRight aria-hidden="true" /></button>
+          <Button variant="project" className="student-button" disabled={!canReview} onClick={handleReview} type="button">Submit<ArrowRight aria-hidden="true" /></Button>
           <p className="ballot-summary__help">{!loadedBallot.can_submit_vote ? "You can review your ballot while the election is being prepared." : "Selections are optional. Confirm Vote records your attendance, including a blank or partial ballot."}</p>
           <p aria-live="polite" className="student-error" role="status">{message || ballotError}</p>
         </aside>
@@ -130,8 +131,8 @@ function PositionGroup({
           const checked = selected.includes(candidate.student_id);
           return <div className="ballot-option" data-checked={checked} key={candidate.student_id}>
             <CandidateAvatar name={candidate.full_name} photo={candidate.profile_photo_url} />
-            <div className="ballot-option__identity"><button className="ballot-option__name" type="button" aria-label={`Compare candidates for ${candidate.full_name}`} aria-haspopup="dialog" onClick={() => setComparing(true)}><strong>{candidate.full_name}</strong></button><small>{partyLabel(candidate.team, candidate.partylist?.name)}</small></div>
-            <button className="ballot-option__select" aria-label={`${checked ? "Deselect" : "Select"} ${candidate.full_name}`} aria-pressed={checked} onClick={() => toggle(position, candidate)} type="button"><span aria-hidden="true" className="ballot-option__check">{checked && <Check weight="bold" />}</span><span>{checked ? "Selected" : "Select"}</span></button>
+            <div className="ballot-option__identity"><Button variant="project" className="ballot-option__name" type="button" aria-label={`Compare candidates for ${candidate.full_name}`} aria-haspopup="dialog" onClick={() => setComparing(true)}><strong>{candidate.full_name}</strong></Button><small>{partyLabel(candidate.team, candidate.partylist?.name)}</small></div>
+            <Button variant="project" className="ballot-option__select" aria-label={`${checked ? "Deselect" : "Select"} ${candidate.full_name}`} aria-pressed={checked} onClick={() => toggle(position, candidate)} type="button"><span aria-hidden="true" className="ballot-option__check">{checked && <Check weight="bold" />}</span><span>{checked ? "Selected" : "Select"}</span></Button>
           </div>;
         })}
       </div>

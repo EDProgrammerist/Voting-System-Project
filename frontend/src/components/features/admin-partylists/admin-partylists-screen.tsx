@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Image, Plus, X } from "@phosphor-icons/react";
 import { PageSkeleton } from "@/components/common/page-skeleton";
@@ -196,7 +197,7 @@ export function AdminPartylistsScreen() {
               partylist.
             </p>
           </div>
-          <button
+          <Button variant="project"
             type="button"
             className="partylist-button"
             disabled={!canEdit || !available.length || deletingId !== null}
@@ -204,12 +205,12 @@ export function AdminPartylistsScreen() {
           >
             <Plus aria-hidden="true" />
             Create Partylist
-          </button>
+          </Button>
         </header>
         {error ? (
           <div className="partylist-message" role="alert">
             <p>{error}</p>
-            <button
+            <Button variant="project"
               type="button"
               onClick={() => {
                 setLoading(true);
@@ -218,7 +219,7 @@ export function AdminPartylistsScreen() {
               }}
             >
               Try again
-            </button>
+            </Button>
           </div>
         ) : !election ? (
           <p className="partylist-message">No elections are available yet.</p>
@@ -267,15 +268,15 @@ export function AdminPartylistsScreen() {
                         {party.platform}
                       </p>
                       <div className="partylist-card__actions">
-                        <button
+                        <Button variant="project"
                           type="button"
                           className="partylist-button partylist-button--secondary"
                           disabled={!canEdit || deletingId !== null}
                           onClick={() => open(slot.team, party)}
                         >
                           Edit Partylist
-                        </button>
-                        <button
+                        </Button>
+                        <Button variant="project"
                           type="button"
                           className="partylist-button partylist-button--danger"
                           disabled={!canEdit || deletingId !== null}
@@ -284,7 +285,7 @@ export function AdminPartylistsScreen() {
                           {deletingId === party.id
                             ? "Deleting..."
                             : "Delete Partylist"}
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   </article>
@@ -312,7 +313,7 @@ export function AdminPartylistsScreen() {
             if (!submitting) setModal(null);
           }}
         >
-          <button
+          <Button variant="project"
             type="button"
             className="partylist-modal__close"
             aria-label="Close partylist form"
@@ -320,7 +321,7 @@ export function AdminPartylistsScreen() {
             onClick={() => setModal(null)}
           >
             <X aria-hidden="true" />
-          </button>
+          </Button>
           <h2 id="partylist-modal-title">
             {modal.party ? "Edit Partylist" : "Create Partylist"}
           </h2>
@@ -401,7 +402,7 @@ export function AdminPartylistsScreen() {
                 }}
               />
               <div className="partylist-modal__banner-actions">
-                <button
+                <Button variant="project"
                   type="button"
                   className="partylist-button partylist-button--secondary"
                   disabled={submitting}
@@ -411,7 +412,7 @@ export function AdminPartylistsScreen() {
                   {imagePreview || modal.party?.banner_image_url
                     ? "Edit Banner"
                     : "Add Banner"}
-                </button>
+                </Button>
                 <span className="partylist-modal__filename" role="status">
                   {bannerFileName ||
                     (modal.party?.banner_image_url
@@ -437,21 +438,21 @@ export function AdminPartylistsScreen() {
               </p>
             )}
             <div className="partylist-modal__actions">
-              <button
+              <Button variant="project"
                 type="button"
                 className="partylist-button partylist-button--secondary"
                 disabled={submitting}
                 onClick={() => setModal(null)}
               >
                 Cancel
-              </button>
-              <button
+              </Button>
+              <Button variant="project"
                 type="submit"
                 className="partylist-button"
                 disabled={submitting || !!imageError}
               >
                 {submitting ? "Saving..." : "Save Partylist"}
-              </button>
+              </Button>
             </div>
           </form>
         </dialog>

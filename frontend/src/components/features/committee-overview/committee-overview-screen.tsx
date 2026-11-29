@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { ArrowRight, Plus } from "@phosphor-icons/react";
@@ -31,14 +32,14 @@ export function CommitteeOverviewScreen() {
   return <section className="admin-dashboard__content committee-overview">
     <header className="committee-overview__header">
       <div><h1>Overview</h1><p>Monitor student participation and voting attendance. Records update automatically.</p></div>
-      <button ref={addSectionButton} className="committee-overview__add-section" type="button" aria-expanded={creating} aria-controls="overview-create-section" onClick={() => setCreating((current) => !current)}><Plus aria-hidden="true"/>Add Section</button>
+      <Button variant="project" ref={addSectionButton} className="committee-overview__add-section" type="button" aria-expanded={creating} aria-controls="overview-create-section" onClick={() => setCreating((current) => !current)}><Plus aria-hidden="true"/>Add Section</Button>
     </header>
     <div id="overview-create-section" hidden={!creating}>{creating && <CreateSectionForm courses={courses} onCancel={() => {setCreating(false); addSectionButton.current?.focus();}} onCreated={(section) => navigate(`/committee/sections?course=${encodeURIComponent(section.course)}&section=${section.id}`)}/>}</div>
     <div className="committee-overview__election">
       <label>Election<select aria-label="Election for committee overview" value={data.electionId ?? ""} disabled={!data.ready} onChange={(event) => data.setElectionId(Number(event.target.value))}>{data.elections.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
       {election && <p>Election status: <strong>{election.status.charAt(0).toUpperCase() + election.status.slice(1)}</strong></p>}
     </div>
-    {data.notice && <div className="committee-overview__notice" role="status"><p>{data.notice}{data.hasData && " Last loaded records are shown."}</p><button type="button" onClick={data.reload}>Try again</button></div>}
+    {data.notice && <div className="committee-overview__notice" role="status"><p>{data.notice}{data.hasData && " Last loaded records are shown."}</p><Button variant="project" type="button" onClick={data.reload}>Try again</Button></div>}
     {data.loading || (!data.ready && !data.notice) ? <PageSkeleton kind="dashboard" label="Loading committee overview"/> : data.hasData && <>
       <dl className="committee-overview__metrics">{metrics.map((metric) => <div key={metric.label}><dt>{metric.label}</dt><dd>{metric.value}</dd><p>{metric.description}</p></div>)}</dl>
       <p className="committee-overview__context">Attendance recorded for <strong>{attendance}</strong> {attendance === 1 ? "student" : "students"}. <strong>{ineligible}</strong> {ineligible === 1 ? "ineligible record is" : "ineligible records are"} excluded from “Awaiting vote”.</p>

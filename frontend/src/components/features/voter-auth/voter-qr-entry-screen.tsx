@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import {
@@ -101,14 +102,14 @@ export default function VoterQrEntryScreen() {
                 You are signed in for another election. Sign out to continue to
                 this election’s student login.
               </p>
-              <button
+              <Button variant="project"
                 type="button"
                 className="student-button"
                 disabled={busy}
                 onClick={changeElection}
               >
                 {busy ? "Signing out..." : "Sign out and continue"}
-              </button>
+              </Button>
               {error && <p role="alert">{error}</p>}
             </div>
           </div>
@@ -117,7 +118,7 @@ export default function VoterQrEntryScreen() {
             <div>
               <strong>Unable to open the voting link</strong>
               <p>{error}</p>
-              <button
+              <Button variant="project"
                 type="button"
                 className="student-button"
                 onClick={() => {
@@ -126,7 +127,7 @@ export default function VoterQrEntryScreen() {
                 }}
               >
                 Try again
-              </button>
+              </Button>
               <p>
                 <Link to="/voter/login" onClick={clearVoterQrEntry}>
                   Return to student login
