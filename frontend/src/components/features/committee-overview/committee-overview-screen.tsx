@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
-import { ArrowRight, Folders, Plus, UserList } from "@phosphor-icons/react";
+import { ArrowRight, Plus } from "@phosphor-icons/react";
 import { useCommitteeSections } from "@/hooks/use-committee-sections";
 import { useDocumentTitle } from "@/hooks/use-document-title";
 import { PageSkeleton } from "@/components/common/page-skeleton";
@@ -31,7 +31,7 @@ export function CommitteeOverviewScreen() {
   return <section className="admin-dashboard__content committee-overview">
     <header className="committee-overview__header">
       <div><h1>Overview</h1><p>Monitor student participation and voting attendance. Records update automatically.</p></div>
-      <div className="committee-overview__actions"><button ref={addSectionButton} className="committee-overview__add-section" type="button" aria-expanded={creating} aria-controls="overview-create-section" onClick={() => setCreating((current) => !current)}><Plus aria-hidden="true"/>Add Section</button><Link to="/committee/voters"><UserList aria-hidden="true"/>View student records</Link><Link to="/committee/sections"><Folders aria-hidden="true"/>Manage sections</Link></div>
+      <button ref={addSectionButton} className="committee-overview__add-section" type="button" aria-expanded={creating} aria-controls="overview-create-section" onClick={() => setCreating((current) => !current)}><Plus aria-hidden="true"/>Add Section</button>
     </header>
     <div id="overview-create-section" hidden={!creating}>{creating && <CreateSectionForm courses={courses} onCancel={() => {setCreating(false); addSectionButton.current?.focus();}} onCreated={(section) => navigate(`/committee/sections?course=${encodeURIComponent(section.course)}&section=${section.id}`)}/>}</div>
     <div className="committee-overview__election">

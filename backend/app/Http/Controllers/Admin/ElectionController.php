@@ -25,9 +25,8 @@ class ElectionController extends Controller
     {
         return response()->json([
             'data' => Election::query()
-                ->withExists('demoBatch')
-                ->orderByDesc('demo_batch_exists')
-                ->latest('id')
+                ->orderBy('name')
+                ->orderBy('id')
                 ->get(),
         ]);
     }

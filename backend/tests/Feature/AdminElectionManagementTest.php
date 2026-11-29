@@ -2,13 +2,18 @@
 
 namespace Tests\Feature;
 
+use App\Models\Ballot;
 use App\Models\Candidacy;
 use App\Models\CandidateProfile;
 use App\Models\Election;
+use App\Models\ElectionDemoBatch;
 use App\Models\Position;
 use App\Models\Student;
 use App\Models\User;
+use App\Models\Vote;
+use App\Models\VoterParticipation;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Str;
 use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
@@ -154,5 +159,39 @@ class AdminElectionManagementTest extends TestCase
             'id' => $election->id,
             'ends_at' => $endsAt,
         ]);
+    }
+
+    public function test_election_years_are_listed_in_ascending_order_regardless_of_creation_order_or_demo_priority(): void
+    {
+        foreach ([2029, 2027, 2026, 2028] as $year) {
+            $election = Election::create(['name' => 'SSG Election '.$year, 'status' => 'draft']);
+            if ($year === 2028) {
+                ElectionDemoBatch::create(['election_id' => $election->id, 'ballot_ids' => []]);
+            }
+        }
+        $response = $this->getJson('/api/admin/elections')->assertOk();
+        $this->assertSame(['SSG Election 2026', 'SSG Election 2027', 'SSG Election 2028', 'SSG Election 2029'], array_column($response->json('data'), 'name'));
+    }
+
+    public function test_closing_a_completed_election_preserves_votes_attendance_candidates_and_future_elections(): void
+    {
+        $election = Election::create(['name' => 'SSG Election 2026', 'status' => 'active']);
+        $future = Election::create(['name' => 'SSG Election 2027', 'status' => 'draft']);
+        $futureBefore = $future->fresh()->getAttributes();
+        $student = Student::createDataRecord(['student_id' => 'CLOSING-STUDENT', 'full_name' => 'Student', 'academic_status' => 'enrolled']);
+        $profile = CandidateProfile::create(['student_id' => 'CLOSING-CANDIDATE', 'full_name' => 'Candidate']);
+        $position = $election->positions()->first();
+        Candidacy::create(['student_id' => $profile->student_id, 'election_id' => $election->id, 'position_id' => $position->id, 'team' => 'TEAM_A']);
+        $ballot = Ballot::create(['id' => (string) Str::uuid(), 'election_id' => $election->id, 'cast_at' => now()]);
+        Vote::create(['ballot_id' => $ballot->id, 'election_id' => $election->id, 'position_id' => $position->id, 'candidate_student_id' => $profile->student_id]);
+        VoterParticipation::create(['student_id' => $student->student_id, 'election_id' => $election->id, 'voted_at' => now()]);
+
+        $this->postJson('/api/admin/elections/'.$election->id.'/close')->assertOk()->assertJsonPath('data.status', 'closed');
+        $this->assertNotNull($election->fresh()->ends_at);
+        $this->assertDatabaseCount('votes', 1);
+        $this->assertDatabaseCount('ballots', 1);
+        $this->assertDatabaseCount('voter_participations', 1);
+        $this->assertDatabaseCount('candidacies', 1);
+        $this->assertSame($futureBefore, $future->fresh()->getAttributes());
     }
 }

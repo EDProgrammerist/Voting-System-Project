@@ -3,10 +3,9 @@
 .committee-overview__header > div:first-child { flex: 1 1 320px; }
 .committee-overview__header h1 { margin: 0; font-size: 26px; font-weight: 750; letter-spacing: -.8px; color: #202e43; }
 .committee-overview__header p { margin: 8px 0 0; color: #58677c; font-size: 13px; line-height: 1.8; }
-.committee-overview__actions { display: flex; gap: 12px; flex-wrap: wrap; }
 .committee-overview :is(a, button) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; color: #2459b8; font-size: 12px; font-weight: 600; text-underline-offset: 3px; }
-.committee-overview__actions a, .committee-overview button { padding: 10px 14px; border: 1px solid #cbd6e5; background: #fff; border-radius: 7px; cursor: pointer; text-decoration: none; }
-.committee-overview__actions a:hover, .committee-overview button:hover { background: #edf2fa; }
+.committee-overview button { padding: 10px 14px; border: 1px solid #cbd6e5; background: #fff; border-radius: 7px; cursor: pointer; }
+.committee-overview button:hover { background: #edf2fa; }
 .committee-overview .committee-overview__add-section { background: #2459b8; border-color: #2459b8; color: #fff; }
 .committee-overview .committee-overview__add-section:hover { background: #1b4896; }
 .committee-overview svg { width: 18px; height: 18px; flex-shrink: 0; }
